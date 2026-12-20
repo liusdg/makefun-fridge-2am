@@ -10,6 +10,12 @@ LINE = (
 OUTPUT_FILE = "entry.txt"
 
 
+def output_path():
+    """Resolve the deliverable path inside the output directory."""
+    out = os.environ.get("OUTPUT_DIR", "/output")
+    return os.path.join(out, OUTPUT_FILE)
+
+
 def compose_line():
     """Return the finished line, trimmed of stray whitespace."""
     return LINE.strip()
@@ -23,9 +29,10 @@ def char_count():
 def main():
     assert 1 <= char_count() <= 139, "line must be 1..139 characters"
     assert "\n" not in compose_line(), "line must be a single line"
-    out = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, OUTPUT_FILE), "w", encoding="utf-8") as fh:
+    # Write the single judged line to the deliverable path.
+    target = output_path()
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8") as fh:
         fh.write(compose_line() + "\n")
 
 
